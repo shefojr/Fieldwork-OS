@@ -1,0 +1,21 @@
+# Local settings and research
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db*
+*.log
+outputs/
+*.bak
+*.before-*
+fieldwork-before-*/
+.streamlit/secrets.toml
+*.pem
+*.key
+.vscode/
+*.zip
+Fieldwork-*.py

@@ -1,0 +1,12 @@
+
+openai
+langgraph
+fastapi
+uvicorn
+streamlit
+pydantic>=2,<3
+tavily-python
+python-dotenv
+requests
+httpx
+pytest
