@@ -1,0 +1,371 @@
+/* =========================================
+   FIELDWORK OS - ENVIRONMENT FX
+========================================= */
+
+.fieldwork-scene {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+
+    width: max(100vw, 177.68vh);
+    height: max(100vh, 56.28vw);
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+/* Keep the physical workstation above the effects */
+
+.st-key-desk_setup {
+    position: relative;
+    z-index: 2;
+
+    --room-brightness: 1;
+    --room-saturation: 1;
+    --room-warmth: 0;
+    --screen-brightness: 1;
+
+    filter:
+        brightness(var(--room-brightness))
+        saturate(var(--room-saturation))
+        sepia(var(--room-warmth));
+
+    transition: filter 1s ease;
+}
+
+/* =========================================
+   PHYSICAL DEPTH AND SHADOWS
+========================================= */
+
+.st-key-monitor_body {
+    filter: drop-shadow(
+        18px 22px 18px rgba(0, 0, 0, 0.35)
+    );
+}
+
+.retro-stand {
+    filter: drop-shadow(
+        7px 12px 7px rgba(0, 0, 0, 0.45)
+    );
+}
+
+.st-key-desk_setup::before {
+    filter: drop-shadow(
+        0px 15px 20px rgba(0, 0, 0, 0.3)
+    );
+}
+
+.st-key-crt_screen:not(:has(.powered-off)) {
+    filter: brightness(var(--screen-brightness));
+}
+
+/* =========================================
+   SUNNY DAY
+========================================= */
+
+.stApp:has(.scene-sunny) .st-key-desk_setup {
+    --room-brightness: 1;
+    --room-saturation: 1.05;
+    --room-warmth: 0.05;
+    --screen-brightness: 1;
+}
+
+.scene-sunny::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: radial-gradient(
+        ellipse at 83% 35%,
+        rgba(255, 242, 186, 0.17),
+        transparent 55%
+    );
+
+    animation: daylight 18s ease-in-out infinite alternate;
+}
+
+@keyframes daylight {
+    from {
+        opacity: 0.25;
+    }
+
+    to {
+        opacity: 0.9;
+    }
+}
+
+/* =========================================
+   GOLDEN SUNSET
+========================================= */
+
+.stApp:has(.scene-sunset) .st-key-desk_setup {
+    --room-brightness: 0.87;
+    --room-saturation: 1.2;
+    --room-warmth: 0.35;
+    --screen-brightness: 1.15;
+}
+
+.scene-sunset::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: radial-gradient(
+        ellipse at 85% 48%,
+        rgba(255, 128, 30, 0.22),
+        transparent 65%
+    );
+
+    animation: sunset-glow 12s ease-in-out infinite alternate;
+}
+
+@keyframes sunset-glow {
+    from {
+        opacity: 0.35;
+    }
+
+    to {
+        opacity: 0.9;
+    }
+}
+
+/* =========================================
+   MIDNIGHT
+========================================= */
+
+.stApp:has(.scene-midnight) .st-key-desk_setup {
+    --room-brightness: 0.55;
+    --room-saturation: 0.65;
+    --room-warmth: 0;
+    --screen-brightness: 1.8;
+}
+
+.scene-midnight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: radial-gradient(
+        ellipse at 90% 35%,
+        rgba(85, 155, 255, 0.15),
+        transparent 55%
+    );
+
+    animation: moonlight 15s ease-in-out infinite alternate;
+}
+
+@keyframes moonlight {
+    from {
+        opacity: 0.35;
+    }
+
+    to {
+        opacity: 0.8;
+    }
+}
+
+.stApp:has(.scene-midnight)
+.st-key-crt_screen:not(:has(.powered-off)) {
+    box-shadow:
+        inset 0 0 35px #000,
+        0 0 24px rgba(50, 140, 255, 0.4),
+        0 0 60px rgba(40, 100, 255, 0.18);
+}
+
+/* =========================================
+   RAINY AFTERNOON
+========================================= */
+
+.stApp:has(.scene-rain) .st-key-desk_setup {
+    --room-brightness: 0.76;
+    --room-saturation: 0.7;
+    --room-warmth: 0;
+    --screen-brightness: 1.3;
+}
+
+/* Match the three individual window panes */
+
+.window-pane {
+    position: absolute;
+    inset: 0;
+}
+
+.pane-left {
+    clip-path: polygon(
+        75% 8.5%,
+        85.4% 6.4%,
+        85.4% 26.5%,
+        75% 28%
+    );
+}
+
+.pane-right {
+    clip-path: polygon(
+        86.6% 6%,
+        98.6% 3.7%,
+        98.6% 25.4%,
+        86.6% 26.5%
+    );
+}
+
+.pane-bottom {
+    clip-path: polygon(
+        75% 30%,
+        98.6% 27.7%,
+        98.6% 66.1%,
+        75% 65.1%
+    );
+}
+
+/* Moving raindrops across the glass */
+
+.scene-rain .window-pane {
+    background-image:
+        radial-gradient(
+            ellipse 1px 14px,
+            rgba(220, 240, 255, 0.6),
+            transparent
+        ),
+        radial-gradient(
+            ellipse 1px 9px,
+            rgba(190, 215, 240, 0.35),
+            transparent
+        );
+
+    background-size:
+        37px 93px,
+        61px 127px;
+
+    animation: window-rain 1.4s linear infinite;
+
+    opacity: 0.65;
+}
+
+@keyframes window-rain {
+    from {
+        background-position:
+            0 0,
+            13px 0;
+    }
+
+    to {
+        background-position:
+            0 93px,
+            13px 127px;
+    }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .fieldwork-scene *,
+    .fieldwork-scene::after {
+        animation: none !important;
+    }
+
+    .st-key-desk_setup {
+        transition: none !important;
+    }
+}
+/* =========================================
+   LIVE WINDOW VIDEO
+========================================= */
+
+.fieldwork-window-video {
+    position: absolute;
+
+    left: 75%;
+    top: 3.7%;
+
+    width: 23.6%;
+    height: 62.4%;
+
+    object-fit: cover;
+    object-position: center;
+
+    pointer-events: none;
+
+    clip-path: polygon(
+        evenodd,
+
+        0% 7.7%,
+        44% 4.3%,
+        44% 36.5%,
+        0% 38.9%,
+        0% 7.7%,
+
+        49.1% 3.68%,
+        100% 0%,
+        100% 34.7%,
+        49.1% 36.5%,
+        49.1% 3.68%,
+
+        0% 42.1%,
+        100% 38.4%,
+        100% 100%,
+        0% 98.2%,
+        0% 42.1%,
+
+        49.1% 3.68%,
+        0% 7.7%
+    );
+
+    filter:
+        brightness(0.95)
+        saturate(0.85)
+        contrast(1.02);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fieldwork-window-video {
+        display: none;
+    }
+}
+/* =========================================
+   1990s PUBLIC LIBRARY
+========================================= */
+
+.stApp:has(.scene-library) .st-key-desk_setup {
+    --room-brightness: 0.94;
+    --room-saturation: 0.92;
+    --room-warmth: 0.12;
+    --screen-brightness: 1.08;
+}
+
+.scene-library::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at 90% 35%,
+            rgba(255, 231, 170, 0.13),
+            transparent 55%
+        ),
+        linear-gradient(
+            90deg,
+            rgba(25, 15, 5, 0.08),
+            transparent 45%
+        );
+
+    pointer-events: none;
+}
+
+.stApp:has(.scene-library)
+.st-key-monitor_body {
+    filter: drop-shadow(
+        -14px 20px 18px rgba(25, 15, 5, 0.38)
+    );
+}
+
+.stApp:has(.scene-library)
+.retro-stand {
+    filter: drop-shadow(
+        -6px 10px 6px rgba(20, 12, 5, 0.45)
+    );
+}

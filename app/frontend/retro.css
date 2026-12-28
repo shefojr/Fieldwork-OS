@@ -1,0 +1,363 @@
+
+:root {
+    --beige: #c8c5b6;
+    --cyan: #56d9ff;
+    --amber: #ffc65e;
+    --navy: #08152d;
+}
+
+/* Room behind the workstation */
+
+.stApp {
+    background:
+        radial-gradient(
+            ellipse at 50% 35%,
+            #45474c,
+            #1b1d23 65%,
+            #101116
+        );
+}
+
+[data-testid="stMainBlockContainer"] {
+    max-width: 1250px;
+    padding: 15px 25px 40px !important;
+    background: transparent;
+}
+
+/* Three-dimensional desk */
+
+.st-key-desk_setup {
+    position: relative;
+    isolation: isolate;
+    padding-bottom: 55px;
+}
+
+.st-key-desk_setup::before {
+    content: "";
+    position: absolute;
+    bottom: 20px;
+    left: -2%;
+    width: 104%;
+    height: 310px;
+    z-index: -1;
+
+    background:
+        repeating-linear-gradient(
+            3deg,
+            transparent 0px,
+            transparent 6px,
+            rgba(42, 19, 6, 0.13) 7px,
+            transparent 10px
+        ),
+        linear-gradient(
+            180deg,
+            #956c42,
+            #654123 75%,
+            #4a2c18
+        );
+
+    transform: perspective(800px) rotateX(25deg);
+    transform-origin: bottom center;
+
+    border: 2px solid #85603b;
+    border-radius: 8px;
+    box-shadow: 0 22px 0 #382416, 0 40px 40px #0009;
+}
+
+/* Physical CRT monitor housing */
+
+.st-key-monitor_body {
+    position: relative;
+    width: min(850px, 95%) !important;
+    align-self: center;
+    margin: 20px auto 0 !important;
+    padding: 24px 28px 14px;
+
+    background: linear-gradient(
+        135deg,
+        #e5e1d3 0%,
+        #c8c5b6 40%,
+        #a7a496 100%
+    );
+
+    border: 5px solid #969487;
+    border-top-color: #e8e4d6;
+    border-left-color: #ddd9cb;
+    border-radius: 44px;
+
+    box-shadow:
+        14px 12px 0 #747367,
+        21px 20px 0 #55554e,
+        0 25px 50px #0009,
+        inset 0 0 10px #ffffff60;
+}
+
+/* Actual CRT glass screen */
+
+.st-key-crt_screen {
+    position: relative;
+    isolation: isolate;
+    min-height: 340px;
+    padding: 22px;
+
+    background: radial-gradient(
+        ellipse at 50% 35%,
+        #1c4273,
+        #0a2041 55%,
+        #030b1b 100%
+    );
+
+    border: 8px solid #616259;
+    border-top-color: #4d504a;
+    border-bottom-color: #e2decf;
+    border-radius: 26px;
+
+    box-shadow:
+        inset 0 0 40px 15px #0009,
+        0 0 0 3px #a6a598;
+}
+
+/* Color CRT scanlines */
+
+.st-key-crt_screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    border-radius: 18px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.22) 0px,
+            rgba(0, 0, 0, 0.22) 1px,
+            transparent 1px,
+            transparent 4px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(255, 0, 0, 0.035) 0px,
+            rgba(0, 255, 0, 0.035) 1px,
+            rgba(0, 0, 255, 0.035) 2px,
+            transparent 3px
+        );
+
+    box-shadow: inset 0 0 40px 15px #0007;
+}
+
+/* Screen content */
+
+.st-key-crt_screen h1 {
+    font-family: "Lucida Console", Consolas, monospace;
+    font-size: 1.5rem;
+    color: #e4edff;
+    letter-spacing: 1px;
+    background: linear-gradient(#315ba0, #173560);
+    border: 1px solid #6792cc;
+    padding: 12px !important;
+
+    text-shadow:
+        1px 0 #ff407050,
+        -1px 0 #56d9ff60,
+        0 0 8px #56d9ff50;
+}
+
+.st-key-crt_screen h2,
+.st-key-crt_screen h3 {
+    font-family: Consolas, monospace;
+    color: var(--cyan);
+}
+
+.st-key-crt_screen label {
+    color: var(--amber);
+}
+
+/* Beveled classic buttons */
+
+.st-key-crt_screen .stButton > button {
+    background: linear-gradient(#e0e5ed, #92a4bf);
+    color: #14233b;
+    border-radius: 2px;
+    border-top: 2px solid white;
+    border-left: 2px solid white;
+    border-bottom: 2px solid #475c7a;
+    border-right: 2px solid #475c7a;
+    box-shadow: 2px 2px 0 #000;
+}
+
+.st-key-crt_screen .stButton > button p {
+    color: #14233b;
+    font-family: Consolas, monospace;
+    font-weight: bold;
+}
+
+/* Physical monitor controls */
+
+.monitor-controls {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    height: 18px;
+    color: #656358;
+    font: 10px Tahoma, sans-serif;
+}
+
+.monitor-power-light {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #72ed6f;
+    box-shadow: 0 0 7px #72ed6f;
+}
+
+/* Three-dimensional monitor stand */
+
+.retro-stand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -15px;
+    margin-bottom: -10px;
+}
+
+.stand-neck {
+    width: 115px;
+    height: 45px;
+    background: linear-gradient(
+        90deg,
+        #858477,
+        #d6d3c4,
+        #a6a497
+    );
+    border: 2px solid #989689;
+    box-shadow: 5px 6px 8px #0005;
+}
+
+.stand-base {
+    width: 235px;
+    height: 45px;
+    background: linear-gradient(#dedacc, #aaa797);
+    border: 2px solid #918f83;
+    border-radius: 50%;
+    transform: perspective(500px) rotateX(25deg);
+    box-shadow: 0 8px 0 #79786e, 0 15px 15px #0007;
+}
+
+/* Keyboard positioned on the desk */
+
+.st-key-desk_setup .retro-peripherals {
+    position: relative;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding-top: 12px;
+    gap: 35px;
+}
+
+.st-key-desk_setup .retro-keyboard {
+    transform: perspective(1000px) rotateX(22deg);
+    transform-origin: bottom center;
+
+    background: linear-gradient(
+        145deg,
+        #ded9cb,
+        #aaa697
+    );
+
+    border: 3px solid #8c8a7d;
+    border-radius: 13px;
+
+    box-shadow:
+        0 13px 0 #777568,
+        5px 23px 25px #0008;
+}
+
+.st-key-desk_setup .retro-key {
+    background: linear-gradient(#f3f0e6, #bbb8ac);
+    border-bottom: 5px solid #89877c;
+    box-shadow: 1px 2px 1px #0004;
+}
+
+.st-key-desk_setup .retro-key.active {
+    background: #ffc65e;
+    transform: translateY(3px);
+    border-bottom-width: 1px;
+    box-shadow: 0 0 12px #ffc65e90;
+}
+
+/* Mouse and pad perspective */
+
+.st-key-desk_setup .retro-mousepad {
+    transform: perspective(700px) rotateX(20deg);
+    background: linear-gradient(#27364a, #172332);
+    box-shadow: 4px 10px 18px #0007;
+}
+
+.st-key-desk_setup .retro-mouse {
+    background: radial-gradient(
+        ellipse at 30% 20%,
+        #f2eee3,
+        #b3b0a1 75%
+    );
+    box-shadow:
+        4px 8px 0 #777568,
+        6px 13px 15px #0008;
+}
+
+/* Transparent Streamlit header */
+
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+@media (max-width: 700px) {
+    .st-key-monitor_body {
+        padding: 12px;
+        border-radius: 25px;
+    }
+
+    .st-key-crt_screen {
+        padding: 12px;
+    }
+
+    .st-key-crt_screen h1 {
+        font-size: 1rem;
+    }
+
+    .st-key-desk_setup::before {
+        height: 420px;
+    }
+}
+/* Extend desk underneath the monitor */
+
+.st-key-desk_setup::before {
+    height: 520px;
+
+    transform: perspective(1100px) rotateX(18deg);
+    transform-origin: bottom center;
+
+    background:
+        repeating-linear-gradient(
+            3deg,
+            transparent 0px,
+            transparent 6px,
+            rgba(42, 19, 6, 0.13) 7px,
+            transparent 10px
+        ),
+        linear-gradient(
+            180deg,
+            #b38a5c,
+            #956c42 50%,
+            #654123 100%
+        );
+}
+
+/* Monitor stand contact shadow */
+
+.stand-base {
+    box-shadow:
+        0 5px 0 #79786e,
+        0 8px 12px #0007,
+        12px 15px 25px #0004;
+}

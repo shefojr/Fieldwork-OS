@@ -1,0 +1,346 @@
+/* =========================================
+   FIELDWORK PUBLIC LIBRARY - 1996
+========================================= */
+
+/* SCREEN */
+
+.st-key-desk_setup .st-key-crt_screen {
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #183653 0%,
+            #102944 55%,
+            #061525 100%
+        ) !important;
+
+    color: #eee9d4 !important;
+
+    font-family: "Courier New", monospace;
+}
+
+
+/* TITLE BAR */
+
+.st-key-desk_setup .os-titlebar {
+
+    background: linear-gradient(
+        180deg,
+        #286056,
+        #123d35
+    ) !important;
+
+    border-top: 2px solid #79a498;
+    border-left: 2px solid #79a498;
+    border-bottom: 2px solid #071f19;
+    border-right: 2px solid #071f19;
+
+    color: #fff2cb !important;
+
+    font-family: "Courier New", monospace;
+    font-size: 17px;
+    font-weight: bold;
+
+    letter-spacing: 1.5px;
+
+    padding: 10px 13px;
+
+    text-shadow: 1px 1px 2px #000;
+}
+
+
+/* HEADINGS */
+
+.st-key-desk_setup
+.st-key-crt_screen h1,
+
+.st-key-desk_setup
+.st-key-crt_screen h2,
+
+.st-key-desk_setup
+.st-key-crt_screen h3 {
+
+    color: #f4cf78 !important;
+
+    font-family: "Courier New", monospace !important;
+
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    text-shadow:
+        0 0 5px rgba(255, 196, 75, 0.25);
+}
+
+
+/* GENERAL TEXT */
+
+.st-key-desk_setup
+.st-key-crt_screen p {
+
+    font-family: "Courier New", monospace;
+}
+
+
+/* RETRO NAVIGATION */
+
+.st-key-desk_setup
+.st-key-crt_screen [role="tab"] {
+
+    background: #1b3d54 !important;
+
+    border-top: 2px solid #567893 !important;
+    border-left: 2px solid #567893 !important;
+    border-bottom: 2px solid #081725 !important;
+    border-right: 2px solid #081725 !important;
+
+    border-radius: 0 !important;
+
+    padding: 5px 13px !important;
+
+    color: #f1ead3 !important;
+}
+
+.st-key-desk_setup
+.st-key-crt_screen [role="tab"][aria-selected="true"] {
+
+    background: #d8d5c5 !important;
+
+    color: #172e37 !important;
+
+    border-top: 2px solid #fffef0 !important;
+    border-left: 2px solid #fffef0 !important;
+
+    font-weight: bold;
+}
+
+
+/* RESEARCH INPUT */
+
+.st-key-desk_setup
+.st-key-crt_screen textarea {
+
+    background: #061c25 !important;
+
+    color: #f8edc7 !important;
+
+    caret-color: #ffd36a;
+
+    font-family: "Courier New", monospace !important;
+
+    font-size: 15px !important;
+
+    border-radius: 0 !important;
+
+    border: 2px inset #82928c !important;
+
+    padding: 10px !important;
+}
+
+.st-key-desk_setup
+.st-key-crt_screen textarea::placeholder {
+
+    color: #9cafa8 !important;
+}
+
+
+/* CLASSIC PHYSICAL-STYLE BUTTONS */
+
+.st-key-desk_setup
+.st-key-crt_screen .stButton button {
+
+    background: linear-gradient(
+        180deg,
+        #f0eee2,
+        #c4c1b2
+    ) !important;
+
+    color: #192c36 !important;
+
+    border-top: 2px solid #ffffff !important;
+    border-left: 2px solid #ffffff !important;
+    border-bottom: 3px solid #56594f !important;
+    border-right: 3px solid #56594f !important;
+
+    border-radius: 0 !important;
+
+    font-weight: bold;
+
+    box-shadow: 2px 2px 0 #08141e;
+
+    transition: none !important;
+}
+
+.st-key-desk_setup
+.st-key-crt_screen .stButton button:active {
+
+    transform: translate(2px, 2px);
+
+    border: 2px inset #858579 !important;
+
+    box-shadow: none;
+}
+
+
+/* LIBRARY STATUS BAR */
+
+.st-key-desk_setup
+.os-statusbar {
+
+    background: #153e36 !important;
+
+    border: 1px solid #68897a !important;
+
+    color: #e7dfbd !important;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 11px;
+
+    letter-spacing: 0.5px;
+
+    padding: 6px 10px;
+}
+
+
+/* KEEP MONITOR BLACK WHEN POWERED OFF */
+
+.st-key-desk_setup
+.st-key-crt_screen:has(.powered-off) {
+
+    background: #050909 !important;
+}
+/* =========================================
+   VINTAGE LIBRARY MEMBERSHIP CARD
+========================================= */
+
+.st-key-desk_setup .retro-stand {
+    position: relative;
+}
+
+
+/* Physical card */
+
+.st-key-desk_setup .retro-stand::after {
+
+    content:
+        "FIELDWORK PUBLIC LIBRARY\A"
+        "━━━━━━━━━━━━━━\A"
+        "RESEARCH MEMBERSHIP\A"
+        "Member ID: 096-2417\A"
+        "Issued: 1996";
+
+    white-space: pre-line;
+
+    position: absolute;
+
+    top: 50%;
+
+    left: calc(50% - clamp(190px, 17vw, 285px));
+
+    width: 185px;
+    height: 110px;
+
+    box-sizing: border-box;
+
+    padding: 10px 12px;
+
+    background:
+        linear-gradient(
+            115deg,
+            rgba(255,255,255,0.25),
+            transparent 45%
+        ),
+        linear-gradient(
+            145deg,
+            #f4ecd3,
+            #e6d9b7
+        );
+
+    color: #25483e;
+
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1.3;
+
+    text-align: left;
+
+    border: 1px solid #b9a983;
+
+    border-top: 8px solid #205448;
+
+    border-radius: 5px;
+
+    transform:
+        translate(-50%, -25%)
+        perspective(600px)
+        rotateX(28deg)
+        rotateZ(-9deg);
+
+    box-shadow:
+        1px 2px 2px rgba(0,0,0,0.35),
+        4px 7px 10px rgba(0,0,0,0.24),
+        inset 0 0 12px rgba(125,87,30,0.12);
+
+    pointer-events: none;
+
+    z-index: 20;
+}
+
+
+/* Decorative membership barcode */
+
+.st-key-desk_setup .retro-stand::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: calc(50% + 56px);
+
+    left: calc(50% - clamp(190px, 17vw, 285px));
+
+    width: 105px;
+    height: 13px;
+
+    background: repeating-linear-gradient(
+        90deg,
+        #25251f 0px,
+        #25251f 2px,
+        transparent 2px,
+        transparent 4px,
+        #25251f 4px,
+        #25251f 5px,
+        transparent 5px,
+        transparent 7px,
+        #25251f 7px,
+        #25251f 11px,
+        transparent 11px,
+        transparent 14px
+    );
+
+    transform:
+        translateX(-50%)
+        perspective(600px)
+        rotateX(28deg)
+        rotateZ(-9deg);
+
+    opacity: 0.84;
+
+    pointer-events: none;
+
+    z-index: 21;
+}
+
+
+/* Hide card on smaller displays */
+
+@media (max-width: 900px) {
+
+    .st-key-desk_setup .retro-stand::before,
+    .st-key-desk_setup .retro-stand::after {
+        display: none;
+    }
+}
+
+

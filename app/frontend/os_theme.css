@@ -1,0 +1,251 @@
+
+/* ===== FIELDWORK OS ===== */
+
+.os-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: linear-gradient(
+        180deg,
+        #507eb5,
+        #224577 65%,
+        #17335c
+    );
+
+    border: 1px solid #86a5cb;
+    border-bottom: 2px solid #07152e;
+
+    color: #edf4ff;
+    padding: 10px 13px;
+    font-family: Tahoma, Consolas, monospace;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    box-shadow:
+        inset 0 1px 0 #ffffff60,
+        0 3px 4px #0005;
+}
+
+.os-version {
+    font-size: 11px;
+    color: #c2d8ee;
+}
+
+/* Retro navigation tabs */
+
+.st-key-crt_screen [role="tablist"] {
+    background: #122a49;
+    padding: 5px;
+    gap: 3px;
+}
+
+.st-key-crt_screen [role="tab"] {
+    background: linear-gradient(#35577e, #1a3558);
+    color: #e0edff;
+    border: 1px solid #57799d;
+    padding: 7px 18px;
+    border-radius: 2px 2px 0 0;
+}
+
+.st-key-crt_screen [role="tab"][aria-selected="true"] {
+    background: linear-gradient(#ecedf0, #b9c5d5);
+    color: #142b4b;
+}
+
+.st-key-crt_screen [role="tab"] p {
+    color: inherit;
+    font-family: Tahoma, sans-serif;
+    font-size: 13px;
+}
+
+/* Main research window */
+
+.st-key-os_window {
+    background: linear-gradient(
+        180deg,
+        #173658,
+        #0d2443
+    );
+
+    border: 1px solid #54779d;
+    box-shadow: inset 0 1px 0 #ffffff20;
+    padding: 15px;
+}
+
+/* Research text field */
+
+.st-key-crt_screen textarea {
+    background: #07162c;
+    color: #deebff;
+    font-family: Consolas, monospace;
+
+    border: 1px solid #52759c;
+    border-radius: 2px;
+
+    box-shadow: inset 2px 2px 5px #0007;
+}
+
+.st-key-crt_screen textarea:focus {
+    border-color: #64d9ff;
+}
+
+/* Bottom system status bar */
+
+.os-statusbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: linear-gradient(#284b72, #142d50);
+    border-top: 1px solid #7495b6;
+    color: #d7e6fa;
+    font-family: Tahoma, sans-serif;
+    font-size: 11px;
+}
+
+.os-status-light {
+    width: 7px;
+    height: 7px;
+    background: #72e6a0;
+    border-radius: 50%;
+    box-shadow: 0 0 5px #72e6a080;
+}
+/* ===== MONITOR POWER SYSTEM ===== */
+
+.st-key-power_controls {
+    padding: 0 8px;
+}
+
+.st-key-power_controls .stButton > button {
+    background: linear-gradient(#e6e2d3, #a7a395);
+    border-top: 2px solid #f9f5e7;
+    border-left: 2px solid #f9f5e7;
+    border-bottom: 2px solid #777568;
+    border-right: 2px solid #777568;
+    border-radius: 6px;
+
+    color: #44443b;
+    min-width: 40px;
+    box-shadow: 1px 3px 4px #0003;
+}
+
+.st-key-power_controls .stButton > button:active {
+    transform: translateY(2px);
+}
+
+.monitor-power-light.off {
+    background: #55594c;
+    box-shadow: none;
+}
+
+.st-key-crt_screen:has(.powered-off) {
+    background: radial-gradient(
+        ellipse at center,
+        #141c20,
+        #030607 75%
+    );
+}
+
+.powered-off {
+    min-height: 250px;
+}
+
+.boot-screen {
+    font-family: Consolas, monospace;
+    color: #b5e4c2;
+    background: #050b0e;
+    border: 1px solid #263c34;
+    padding: 20px;
+    font-size: 13px;
+    line-height: 1.8;
+}/* =========================================
+   CRT SCREEN CONTENT OVERFLOW FIX
+========================================= */
+
+.st-key-crt_screen {
+    overflow: hidden !important;
+}
+
+/* Keep tab content inside the monitor */
+
+.st-key-crt_screen [role="tabpanel"] {
+    max-height: clamp(150px, 27vh, 270px) !important;
+    min-height: 0 !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    padding-right: 6px !important;
+
+    scrollbar-width: thin;
+    scrollbar-color: #58799a #0b1929;
+}
+
+/* Retro internal scrollbar */
+
+.st-key-crt_screen [role="tabpanel"]::-webkit-scrollbar {
+    width: 10px;
+}
+
+.st-key-crt_screen [role="tabpanel"]::-webkit-scrollbar-track {
+    background: #0b1929;
+    border: 1px solid #314a63;
+}
+
+.st-key-crt_screen [role="tabpanel"]::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        90deg,
+        #a1b0bf,
+        #61758b
+    );
+
+    border: 1px solid #c0ccd8;
+    border-radius: 0;
+}
+
+/* Keep tabs and status bar visible */
+
+.st-key-crt_screen [role="tablist"],
+.st-key-crt_screen .os-statusbar {
+    flex-shrink: 0 !important;
+}
+/* =========================================
+   FIELDWORK OS - LIVE DIGITAL CLOCK
+========================================= */
+
+.os-statusbar {
+    display: flex !important;
+    align-items: center !important;
+    gap: 7px;
+    box-sizing: border-box;
+}
+
+.os-statusbar::after {
+
+    content: attr(data-clock);
+
+    margin-left: auto;
+
+    padding: 3px 8px;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+
+    color: #e8edd5;
+
+    background: rgba(0, 0, 0, 0.25);
+
+    border-top: 1px solid #071c22;
+    border-left: 1px solid #071c22;
+    border-bottom: 1px solid #64818a;
+    border-right: 1px solid #64818a;
+
+    text-shadow: 0 0 4px rgba(180, 255, 220, 0.3);
+}

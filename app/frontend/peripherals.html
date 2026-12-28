@@ -1,0 +1,597 @@
+
+<style>
+.retro-peripherals {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    padding: 25px 0;
+    font-family: Consolas, monospace;
+}
+
+/* Keyboard casing */
+
+.retro-keyboard {
+    flex: 1;
+    max-width: 850px;
+    min-width: 0;
+    padding: 15px;
+    background: linear-gradient(160deg, #e3ded0, #a5a295);
+    border: 3px solid #7e7c72;
+    border-radius: 12px;
+    box-shadow: 0 12px 0 #66665d, 0 20px 30px #0008;
+}
+
+.keyboard-row {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 5px;
+}
+
+.retro-key {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(#f1eee3, #c6c3b6);
+    border: 1px solid #88877d;
+    border-bottom: 4px solid #929087;
+    border-radius: 4px;
+    color: #33342f;
+    font-size: clamp(7px, 1vw, 11px);
+    font-weight: bold;
+
+    transition:
+        transform 60ms,
+        background 60ms,
+        box-shadow 60ms;
+}
+
+.retro-key.active {
+    background: #ffc35c;
+    transform: translateY(3px);
+    border-bottom-width: 1px;
+    box-shadow: 0 0 12px #ffbc4677;
+}
+
+/* Mouse pad */
+
+.retro-mousepad {
+    width: 140px;
+    height: 170px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #1b263a;
+    border: 2px solid #465269;
+    border-radius: 9px;
+    box-shadow: 0 8px 12px #0006;
+}
+
+/* Vintage wired mouse */
+
+.retro-mouse {
+    width: 75px;
+    height: 110px;
+    position: relative;
+    background: linear-gradient(100deg, #b3b1a3, #e7e3d8);
+    border: 2px solid #89877e;
+    border-radius: 40px 40px 30px 30px;
+    box-shadow: 3px 7px 8px #0008;
+    transition: transform 70ms linear;
+}
+
+.mouse-cable {
+    position: absolute;
+    width: 3px;
+    height: 35px;
+    background: #454545;
+    left: calc(50% - 1px);
+    top: -35px;
+}
+
+.mouse-left,
+.mouse-right {
+    position: absolute;
+    top: 0;
+    width: 48%;
+    height: 43px;
+    background: #d2cfc3;
+    border: 1px solid #969488;
+}
+
+.mouse-left {
+    left: 0;
+    border-radius: 36px 0 7px 0;
+}
+
+.mouse-right {
+    right: 0;
+    border-radius: 0 36px 0 7px;
+}
+
+.mouse-left.active,
+.mouse-right.active {
+    background: #ffc35c;
+}
+
+.mouse-wheel {
+    position: absolute;
+    top: 10px;
+    left: calc(50% - 5px);
+    width: 10px;
+    height: 22px;
+    background: repeating-linear-gradient(
+        0deg,
+        #424242 0px,
+        #424242 3px,
+        #737373 3px,
+        #737373 5px
+    );
+    border-radius: 6px;
+}
+
+.mouse-wheel.active {
+    background: #48d6ff;
+}
+
+@media (max-width: 700px) {
+    .retro-peripherals {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .retro-keyboard {
+        flex-basis: 100%;
+    }
+
+    .retro-key {
+        height: 30px;
+    }
+}
+</style>
+
+<div class="retro-peripherals" id="retro-peripherals"
+     aria-hidden="true">
+
+    <div class="retro-keyboard" id="retro-keyboard"></div>
+
+    <div class="retro-mousepad">
+        <div class="retro-mouse" id="retro-mouse">
+            <div class="mouse-cable"></div>
+            <div class="mouse-left"></div>
+            <div class="mouse-right"></div>
+            <div class="mouse-wheel"></div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+(() => {
+    const keyboard = document.getElementById("retro-keyboard");
+    const mouse = document.getElementById("retro-mouse");
+
+    if (!keyboard || !mouse) return;
+
+    const rows = [
+        [
+            ["Esc", "Escape"],
+            ...Array.from({length: 12}, (_, i) =>
+                ["F" + (i + 1), "F" + (i + 1)]
+            )
+        ],
+        [
+            ["`", "Backquote"],
+            ...Array.from("1234567890", n => [n, "Digit" + n]),
+            ["-", "Minus"], ["=", "Equal"],
+            ["Backspace", "Backspace", 2]
+        ],
+        [
+            ["Tab", "Tab", 1.5],
+            ...Array.from("QWERTYUIOP", c => [c, "Key" + c]),
+            ["[", "BracketLeft"],
+            ["]", "BracketRight"]
+        ],
+        [
+            ["Caps", "CapsLock", 1.7],
+            ...Array.from("ASDFGHJKL", c => [c, "Key" + c]),
+            [";", "Semicolon"],
+            ["'", "Quote"],
+            ["Enter", "Enter", 2]
+        ],
+        [
+            ["Shift", "ShiftLeft", 2],
+            ...Array.from("ZXCVBNM", c => [c, "Key" + c]),
+            [",", "Comma"],
+            [".", "Period"],
+            ["/", "Slash"],
+            ["Shift", "ShiftRight", 2]
+        ],
+        [
+            ["Ctrl", "ControlLeft"],
+            ["Alt", "AltLeft"],
+            ["SPACE", "Space", 6],
+            ["Alt", "AltRight"],
+            ["Ctrl", "ControlRight"],
+            ["←", "ArrowLeft"],
+            ["↑", "ArrowUp"],
+            ["↓", "ArrowDown"],
+            ["→", "ArrowRight"]
+        ]
+    ];
+
+    const keys = new Map();
+
+    keyboard.replaceChildren();
+
+    rows.forEach(row => {
+        const element = document.createElement("div");
+        element.className = "keyboard-row";
+
+        row.forEach(([label, code, width = 1]) => {
+            const key = document.createElement("div");
+            key.className = "retro-key";
+            key.textContent = label;
+            key.style.flex = width;
+            keys.set(code, key);
+            element.appendChild(key);
+        });
+
+        keyboard.appendChild(element);
+    });
+
+    // Remove previous listeners after a Streamlit rerun.
+    window.retroInputController?.abort();
+
+    const controller = new AbortController();
+    window.retroInputController = controller;
+
+    const options = {
+        signal: controller.signal,
+        passive: true
+    };
+
+    // React visually to key presses.
+    document.addEventListener("keydown", event => {
+        keys.get(event.code)?.classList.add("active");
+    }, options);
+
+    document.addEventListener("keyup", event => {
+        keys.get(event.code)?.classList.remove("active");
+    }, options);
+
+    // Animate the physical mouse.
+    document.addEventListener("pointermove", event => {
+        const x = (event.clientX / window.innerWidth - 0.5) * 28;
+        const y = (event.clientY / window.innerHeight - 0.5) * 28;
+
+        mouse.style.transform = `translate(${x}px, ${y}px)`;
+    }, options);
+
+    document.addEventListener("pointerdown", event => {
+        const selector = event.button === 0
+            ? ".mouse-left"
+            : event.button === 2
+              ? ".mouse-right"
+              : null;
+
+        if (selector) {
+            mouse.querySelector(selector).classList.add("active");
+        }
+    }, options);
+
+    document.addEventListener("pointerup", () => {
+        mouse.querySelectorAll(".active").forEach(
+            element => element.classList.remove("active")
+        );
+    }, options);
+
+    document.addEventListener("wheel", () => {
+        const wheel = mouse.querySelector(".mouse-wheel");
+        wheel.classList.add("active");
+
+        setTimeout(() => {
+            wheel.classList.remove("active");
+        }, 150);
+    }, options);
+
+    window.addEventListener("blur", () => {
+        keys.forEach(key => key.classList.remove("active"));
+
+        mouse.querySelectorAll(".active").forEach(
+            element => element.classList.remove("active")
+        );
+    }, options);
+})();
+</script>
+<!-- =====================================
+     FIELDWORK OS - DIGITAL CLOCK
+====================================== -->
+
+<script>
+(() => {
+
+    if (window.fieldworkClockTimer) {
+        clearInterval(window.fieldworkClockTimer);
+    }
+
+    function updateClock() {
+
+        const statusBar = document.querySelector(
+            ".os-statusbar"
+        );
+
+        if (!statusBar) return;
+
+        const now = new Date();
+
+        const formattedTime = now.toLocaleTimeString(
+            "en-US",
+            {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: true
+            }
+        );
+
+        statusBar.setAttribute(
+            "data-clock",
+            formattedTime
+        );
+    }
+
+    updateClock();
+
+    window.fieldworkClockTimer = setInterval(
+        updateClock,
+        1000
+    );
+
+})();
+</script>
+<!-- =====================================
+     FIELDWORK OS - MONITOR FOCUS MODE
+====================================== -->
+
+<style>
+
+.fw-zoom-button {
+
+    background: #d8d5c5;
+
+    color: #172e37;
+
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-bottom: 2px solid #55594e;
+    border-right: 2px solid #55594e;
+
+    border-radius: 0;
+
+    padding: 3px 8px;
+
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    margin-left: auto;
+    margin-right: 10px;
+
+    position: relative;
+    z-index: 100;
+}
+
+.fw-zoom-button:hover {
+    background: #fff8da;
+}
+
+.fw-zoom-button:active {
+    transform: translate(1px, 1px);
+}
+
+.st-key-monitor_body {
+
+    transform-origin: top center;
+
+    transition:
+        scale 0.65s cubic-bezier(.22,.75,.25,1),
+        filter 0.5s ease;
+}
+
+.st-key-monitor_body.fw-focused {
+
+    position: relative;
+
+    scale: var(--fw-zoom-scale, 1.5);
+
+    z-index: 500 !important;
+}
+
+.st-key-desk_setup:has(.fw-focused) {
+
+    z-index: 500 !important;
+}
+
+.st-key-desk_setup:has(.fw-focused)
+.retro-stand {
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+.retro-stand {
+    transition: opacity 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .st-key-monitor_body,
+    .retro-stand {
+        transition: none !important;
+    }
+}
+
+</style>
+
+<script>
+(() => {
+
+    if (window.fieldworkZoomController) {
+        window.fieldworkZoomController.abort();
+    }
+
+    if (window.fieldworkZoomTimer) {
+        clearInterval(window.fieldworkZoomTimer);
+    }
+
+    const controller = new AbortController();
+
+    window.fieldworkZoomController = controller;
+
+    let focused = false;
+
+    function updateZoom() {
+
+        const monitor = document.querySelector(
+            ".st-key-monitor_body"
+        );
+
+        const button = document.querySelector(
+            ".fw-zoom-button"
+        );
+
+        if (!monitor) return;
+
+        if (focused) {
+
+            if (!monitor.classList.contains("fw-focused")) {
+
+                const rect = monitor.getBoundingClientRect();
+
+                const widthScale =
+                    (window.innerWidth * 0.92) / rect.width;
+
+                const heightScale =
+                    (window.innerHeight * 0.90) / rect.height;
+
+                const scale = Math.max(
+                    1,
+                    Math.min(widthScale, heightScale, 2.3)
+                );
+
+                monitor.style.setProperty(
+                    "--fw-zoom-scale",
+                    scale
+                );
+
+                monitor.classList.add("fw-focused");
+
+                monitor.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+
+        } else {
+
+            monitor.classList.remove("fw-focused");
+
+        }
+
+        if (button) {
+
+            button.textContent = focused
+                ? "[ DESK ]"
+                : "[ ZOOM ]";
+
+            button.setAttribute(
+                "aria-pressed",
+                String(focused)
+            );
+        }
+    }
+
+    function createZoomButton() {
+
+        const titleBar = document.querySelector(
+            ".os-titlebar"
+        );
+
+        if (!titleBar) {
+
+            focused = false;
+            updateZoom();
+            return;
+        }
+
+        if (titleBar.querySelector(".fw-zoom-button")) {
+            return;
+        }
+
+        const button = document.createElement("button");
+
+        button.className = "fw-zoom-button";
+
+        button.type = "button";
+
+        button.textContent = "[ ZOOM ]";
+
+        button.title = "Toggle monitor focus mode";
+
+        const version = titleBar.querySelector(
+            ".os-version"
+        );
+
+        titleBar.insertBefore(button, version);
+
+        updateZoom();
+    }
+
+    document.addEventListener("click", (event) => {
+
+        if (event.target.closest(".fw-zoom-button")) {
+
+            focused = !focused;
+
+            updateZoom();
+        }
+
+    }, { signal: controller.signal });
+
+    document.addEventListener("keydown", (event) => {
+
+        if (event.key === "Escape" && focused) {
+
+            focused = false;
+
+            updateZoom();
+        }
+
+    }, { signal: controller.signal });
+
+    window.addEventListener("resize", () => {
+
+        if (focused) {
+            focused = false;
+            updateZoom();
+        }
+
+    }, { signal: controller.signal });
+
+    createZoomButton();
+
+    window.fieldworkZoomTimer = setInterval(
+        createZoomButton,
+        500
+    );
+
+})();
+</script>
